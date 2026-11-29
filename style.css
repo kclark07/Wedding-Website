@@ -731,44 +731,9 @@ a {
 
 /* Photo layout: three equal columns on desktop, with special tall/wide tiles. */
 
-.gallery-grid {
-    max-width: 1100px;
-    margin: auto;
-    display: grid;
-    grid-template-columns:
-
-        repeat(3, 1fr);
-    grid-auto-rows: 260px;
-    gap: 16px;
-
-}
 
 /* Individual framed photo tile, currently styled with a placeholder gradient. */
 
-.gallery-photo {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 8px solid var(--warm-white);
-    background:
-
-        linear-gradient(
-
-            135deg,
-
-            #d8d3c9,
-
-            #c8c4bc
-
-        );
-    color: #777;
-    box-shadow:
-
-        0 8px 25px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
-
-}
 
 .gallery-photo::after {
     content: "";
@@ -788,17 +753,9 @@ a {
 
 /* Make a gallery item occupy two rows. */
 
-.gallery-tall {
-    grid-row: span 2;
-
-}
 
 /* Make a gallery item occupy two columns. */
 
-.gallery-wide {
-    grid-column: span 2;
-
-}
 
 /* =========================================
 
@@ -1212,21 +1169,9 @@ footer {
 
     /* Photo layout: three equal columns on desktop, with special tall/wide tiles. */
 
-    .gallery-grid {
-        grid-template-columns:
-
-            1fr 1fr;
-        grid-auto-rows: 190px;
-        gap: 10px;
-
-    }
 
     /* Make a gallery item occupy two columns. */
 
-    .gallery-wide {
-        grid-column: span 2;
-
-    }
 
     /* REGISTRY */
 
@@ -1258,21 +1203,6 @@ footer {
 
     /* Photo layout: three equal columns on desktop, with special tall/wide tiles. */
 
-    .gallery-grid {
-        grid-template-columns: 1fr;
-        grid-auto-rows: 280px;
-
-    }
-
-    .gallery-tall,
-
-    /* Make a gallery item occupy two columns. */
-
-    .gallery-wide {
-        grid-row: auto;
-        grid-column: auto;
-
-    }
 
     .eyebrow {
         letter-spacing: 3px;
@@ -2104,4 +2034,106 @@ footer {
 @media (max-width: 700px) {
     .fate-note { padding: 26px 18px; margin: 24px auto 30px; }
     .fate-note p:not(.fate-note-label):not(.fate-note-ending) { font-size: .82rem; }
+}
+
+/* House fund refresh */
+.home-preview { max-width: 660px; margin: auto; }
+#contribute, #giveaway, #house-fund { scroll-margin-top: 95px; }
+#contribute { padding: 48px 6%; }
+.payment-options { display: grid; gap: 14px; max-width: 480px; margin: auto; }
+.payment-options .button { width: 100%; text-align: center; }
+.payment-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.payment-secondary .button { border: 1px solid var(--gold); color: var(--evergreen); background: transparent; padding: 12px; }
+.payment-link[aria-disabled="true"] { opacity: .65; cursor: default; pointer-events: none; }
+.wedding-giveaway { text-align: center; background: var(--ivory); }
+.giveaway-intro { max-width: 680px; margin: 20px auto; color: var(--muted); }
+.prize-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 900px; margin: 36px auto; }
+.prize-card { border: 1px solid var(--gold); border-radius: 16px; padding: 32px 12px; color: var(--ivory); background: var(--evergreen); box-shadow: 0 8px 22px #0002; }
+.prize-card.chick { background: var(--burgundy); }
+.prize-card.scheels { background: var(--navy); }
+.prize-card span { font-size: .7rem; letter-spacing: 1px; color: var(--soft-gold); }
+.prize-card strong { display: block; font-family: var(--serif); font-size: 3.5rem; font-weight: 500; line-height: 1.2; margin: 14px 0; }
+.prize-card h3 { font-family: var(--serif); font-size: 1.8rem; margin: 0; }
+.prize-card p { margin: 0; font-size: .8rem; }
+.giveaway-status { font-size: .85rem; color: var(--evergreen); }
+@media(max-width: 600px) { .prize-grid, .payment-secondary { grid-template-columns: 1fr; } .prize-grid { max-width: 360px; } .fund-panel { padding: 35px 20px; } .page-nav { gap: 12px; } }
+
+/* Illustrated winter cottage */
+.cottage-art { display: block; width: min(100%, 320px); height: auto; margin: 12px auto 18px; overflow: visible; }
+.home-preview .cottage-art { margin-top: 0; }
+
+/* Storybook cottage animation */
+.cottage-art .cottage-peek { animation: cottage-peek 16s ease-in-out infinite; }
+.cottage-art .cottage-run { animation: cottage-run 16s linear infinite; }
+.cottage-art .cottage-bounce { animation: cottage-bounce .28s ease-in-out infinite alternate; }
+.cottage-art .cottage-tail { transform-origin: 4px 0; animation: cottage-wag .22s ease-in-out infinite alternate; }
+.cottage-art .cottage-leg { transform-origin: 12px 3px; animation: cottage-stride .28s ease-in-out infinite alternate; }
+.cottage-art .leg-b { animation-direction: alternate-reverse; }
+.cottage-art .cottage-smoke { animation: cottage-smoke 3s ease-out infinite; }
+.cottage-art .cottage-snow circle { animation: cottage-snow 5s linear infinite; animation-delay: var(--delay); }
+@keyframes cottage-peek { 0%, 8%, 36%, 100% { transform: translateY(15px); } 13%, 29% { transform: translateY(0); } }
+@keyframes cottage-run { 0%, 48% { transform: translateX(-35px); opacity: 0; } 49% { opacity: 1; } 77% { transform: translateX(325px); opacity: 1; } 78%,100% { transform: translateX(325px); opacity: 0; } }
+@keyframes cottage-bounce { to { transform: translateY(-3px); } }
+@keyframes cottage-wag { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@keyframes cottage-stride { from { transform: rotate(-15deg); } to { transform: rotate(15deg); } }
+@keyframes cottage-smoke { from { transform: translate(0,4px); opacity: .7; } to { transform: translate(5px,-10px); opacity: 0; } }
+@keyframes cottage-snow { from { transform: translate(0,0); opacity: 0; } 15%,75% { opacity: .75; } to { transform: translate(7px,95px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cottage-art * { animation: none !important; } .cottage-art .cottage-run { transform: translateX(205px); } .cottage-art .cottage-peek { display: none; } }
+
+/* Giveaway entry form */
+.giveaway-entry {max-width: 620px; margin: 2rem auto 0; padding: clamp(1rem,4vw,2rem); background:#fffdf8; color:#294b3b; border:1px solid #d8d2c4; border-radius:16px; text-align:center;}
+.giveaway-entry h3 {font-size:1.65rem; margin:0 0 .8rem; color:#294b3b;}
+#giveaway-form {display:grid; gap:.65rem; text-align:left; margin:1.5rem 0;}
+#giveaway-form input:not([type=checkbox]) {width:100%; box-sizing:border-box; padding:.8rem; border:1px solid #a9b6a8; border-radius:8px; background:white; color:#294b3b; font:inherit;}
+.entry-consent {display:flex; gap:.65rem; align-items:flex-start; font-size:.9rem; margin:.5rem 0;}
+.entry-consent input {accent-color:#294b3b; margin-top:.25rem;}
+#giveaway-form button {width:100%; cursor:pointer; font:inherit;}
+#giveaway-form button:disabled {opacity:.55; cursor:not-allowed;}
+#entry-status {text-align:center; font-size:.9rem; min-height:1.2em;}
+.giveaway-rules {text-align:left; border-top:1px solid #d8d2c4; padding-top:1rem; margin-top:1.5rem; font-size:.9rem; line-height:1.6;}
+.giveaway-rules summary {cursor:pointer; font-weight:bold;}
+.giveaway-rules p {margin:.8rem 0;}
+
+/* Responsive photo gallery: independent columns, natural image proportions. */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.gallery-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+.gallery-photo {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    background: var(--warm-white);
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.gallery-photo img {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gallery-photo:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+}
+@media (max-width: 900px) {
+    .gallery-grid, .gallery-column { gap: 12px; }
+    .gallery-photo { padding: 6px; }
+}
+@media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; max-width: 450px; }
 }
